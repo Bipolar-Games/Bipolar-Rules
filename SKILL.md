@@ -28,13 +28,13 @@ Pliki leżą obok `SKILL.md`. **Przed rozpoczęciem zadania przeczytaj wszystkie
 | tworzysz lub zmieniasz **komponent** (`MonoBehaviour`, `ScriptableObject`), dodajesz mu pola lub referencje | powyższe + `component-references.md` |
 | komponent potrzebuje **referencji** do innego komponentu, obiektu sceny lub assetu (`RequireComponent`, `Reset()`, `GetComponent`, `Find...`, domyślne referencje skryptu) | `component-references.md` |
 | dodajesz **event, delegat** lub subskrypcję, nazywasz handler | `events.md` |
+| wystawiasz **kolekcję** (właściwość lub metoda zwracająca listę, tablicę, słownik) albo dodajesz metody `Add` / `Remove` | `collections.md` |
 | dodajesz **enum** albo typ/rodzaj czegokolwiek (NPC, przedmiot, stan, kategoria) | `enums-and-extensible-types.md` |
 | obsługujesz **wejście gracza** (Input System, `InputActionReference`) | `input.md` |
 | używasz atrybutów Inspectora z NaughtyAttributes (`Button`, `ShowNativeProperty` itd.) lub pokazujesz stan w Inspectorze | `naughty-attributes.md` |
 | dodajesz **nowy plik, scenę, prefab, asset** lub nie wiesz, gdzie je położyć | `project-structure.md` |
 | piszesz **nowy system** (serializacja, interakcje, sceny, zasoby) albo potrzebujesz referencji do interfejsu w Inspectorze | `studio-modules.md` |
 | tworzysz README modułu w `Assets/Bipolar/` | `module-readme-template.md` |
-| wystawiasz **kolekcję** (właściwość lub metoda zwracająca listę, tablicę, słownik) albo dodajesz metody `Add` / `Remove` | `collections.md` |
 
 ## Zasady stosowane zawsze
 
@@ -55,7 +55,11 @@ Pliki leżą obok `SKILL.md`. **Przed rozpoczęciem zadania przeczytaj wszystkie
 
 ### Atrybuty — w linijce POWYŻEJ pola
 
-`[SerializeField]` (i pozostałe atrybuty: `[Header]`, `[Tooltip]`, `[Range]` itd.) piszemy **w osobnej linijce nad polem**, nie w tej samej linii.
+`[SerializeField]` (i pozostałe atrybuty: `[Tooltip]`, `[Range]`, `[Min]` itd.) piszemy **nad polem**. Pole jest zawsze w innej linijce niż atrybuty.
+
+- **Krótkie atrybuty mogą stać w jednej linii obok siebie** (`[SerializeField, Min(0f)]`), o ile linia razem z wcięciem nie przekracza **80 znaków**. Nie każdy atrybut musi mieć własną linię.
+- **Pojedynczy atrybut, który sam przekracza 80 znaków** (np. długi `[Tooltip]`), zostaje w swojej linii mimo to.
+- **Wyjątek: `[Header]` jest zawsze w osobnej linii**, powyżej pozostałych atrybutów.
 
 **Wyjątek: atrybut na argumencie funkcji piszemy w tej samej linii** co argument (`void Log([CallerMemberName] string caller = null)`).
 
@@ -68,7 +72,7 @@ public class OperatorCamera : MonoBehaviour
     public float MoveSpeed => moveSpeed;
 
     [Tooltip("Time to reach target velocity. 0 = instant.")]
-    [SerializeField]
+    [SerializeField, Min(0f)]
     private float moveSmoothTime = 0.12f;
 
     private Camera cam;
@@ -82,7 +86,10 @@ public class OperatorCamera : MonoBehaviour
 
 ```csharp
 public float moveSpeed = 3f;                    // publiczne pole
-[SerializeField] private float moveSpeed = 3f;  // atrybut w tej samej linii
+[SerializeField] private float moveSpeed = 3f;  // atrybut w tej samej linii co pole
+
+[Header("Movement"), SerializeField]            // Header zawsze w osobnej linii
+private float moveSpeed = 3f;
 ```
 
 Poprawnie (wyjątek dla argumentów):
