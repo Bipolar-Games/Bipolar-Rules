@@ -12,6 +12,12 @@ Instrukcje specyficzne dla projektu są w `AGENTS.md` (lub odpowiedniku) danego 
 > tylko jednego projektu, wpisz ją do `AGENTS.md` tego projektu.
 > W razie konfliktu pierwszeństwo mają zasady z `AGENTS.md` projektu.
 
+## Pytanie ≠ polecenie
+
+- **Gdy użytkownik zadaje pytanie, odpowiedz na nie i nic nie zmieniaj.** Nie edytuj plików, nie commituj i nie wprowadzaj zmian „przy okazji”. Czytać kod wolno, żeby odpowiedzieć.
+- **Pytając, użytkownik chce się dowiedzieć:** poznać kod i przesłanki stojące za danymi implementacjami.
+- **Działaj dopiero na wyraźne polecenie.** Jeśli w odpowiedzi proponujesz zmianę, opisz ją i poczekaj na decyzję.
+
 ## Co przeczytać przed zadaniem
 
 Pliki leżą obok `SKILL.md`. **Przed rozpoczęciem zadania przeczytaj wszystkie pliki z wiersza, który pasuje do tego, co robisz** (jedno zadanie może pasować do kilku wierszy).
