@@ -28,6 +28,7 @@ Pliki leżą obok `SKILL.md`. **Przed rozpoczęciem zadania przeczytaj wszystkie
 | dodajesz **nowy plik, scenę, prefab, asset** lub nie wiesz, gdzie je położyć | `project-structure.md` |
 | piszesz **nowy system** (serializacja, interakcje, sceny, zasoby) albo potrzebujesz referencji do interfejsu w Inspectorze | `studio-modules.md` |
 | tworzysz README modułu w `Assets/Bipolar/` | `module-readme-template.md` |
+| wystawiasz **kolekcję** (właściwość lub metoda zwracająca listę, tablicę, słownik) albo dodajesz metody `Add` / `Remove` | `collections.md` |
 
 ## Zasady stosowane zawsze
 
@@ -41,7 +42,10 @@ Pliki leżą obok `SKILL.md`. **Przed rozpoczęciem zadania przeczytaj wszystkie
 - **Na zewnątrz wystawiamy tylko właściwości** (najlepiej tylko do odczytu) i metody.
 - Pola widoczne w Inspectorze to `private` + `[SerializeField]`, nigdy `public`.
 - Setter publiczny tylko wtedy, gdy naprawdę jest potrzebny; preferuj `private set` lub metodę opisującą intencję (`Enable()`, `ApplyDamage(...)`).
-- Nie wystawiaj mutowalnych kolekcji — zwracaj `IReadOnlyList<T>` / `IReadOnlyCollection<T>`.
+- **Wystawiamy najmniejszy, najbardziej ogólny interfejs, który spełnia zadanie** (powiązane z Interface Segregation).
+- **Nie wystawiamy mutowalnych kolekcji, jeśli nie ma takiej potrzeby.** `IReadOnlyList<T>` / `IReadOnlyCollection<T>` stosujemy, gdy kolekcja ma być w runtime tylko czytana (np. z założenia wypełniana tylko w Inspectorze).
+- **Jeśli istnieje przypadek zmiany kolekcji w runtime, wystawiamy mutowalny interfejs** (np. `IList<T>`), zamiast `IReadOnlyList<T>` z metodami `Add` / `Remove`, które tylko przekazują wywołanie do listy.
+- **Jeśli przy zmianie kolekcji klasa musi coś zrobić** (walidacja, event, odświeżenie stanu), **zanim to napiszesz, przeczytaj `collections.md`.**
 
 ### Atrybuty — w linijce POWYŻEJ pola
 
